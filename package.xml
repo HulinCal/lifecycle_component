@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<!--
+  lifecycle_component 包说明：
+  本包演示如何使用 ROS2 生命周期组件（rclcpp_lifecycle::LifecycleNode），
+  并将多个组件加载到同一个组件容器（Component Container）中，
+  通过 launch 文件自动完成 configure -> activate 的全流程。
+-->
+<package format="3">
+  <name>lifecycle_component</name>
+  <version>0.1.0</version>
+  <description>极简生命周期组件实操：模拟图像与IMU的生命周期发布组件</description>
+  <maintainer email="user@todo.todo">hl</maintainer>
+  <license>Apache-2.0</license>
+
+  <!-- 构建工具依赖：使用 ament_cmake -->
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <!-- 核心依赖 -->
+  <!-- rclcpp: ROS2 C++ 客户端库 -->
+  <depend>rclcpp</depend>
+  <!-- rclcpp_lifecycle: 生命周期节点支持 -->
+  <depend>rclcpp_lifecycle</depend>
+  <!-- rclcpp_components: 组件化支持，可将节点编译为可动态加载的组件 -->
+  <depend>rclcpp_components</depend>
+  <!-- std_msgs: 标准消息类型 -->
+  <depend>std_msgs</depend>
+  <!-- sensor_msgs: 传感器消息（Image / Imu） -->
+  <depend>sensor_msgs</depend>
+  <!-- lifecycle_msgs: 生命周期状态与迁移消息（异常恢复中调用 change_state 服务） -->
+  <depend>lifecycle_msgs</depend>
+
+  <!-- 测试依赖 -->
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
